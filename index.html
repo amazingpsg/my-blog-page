@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오작교(烏鵲橋) — 16광년의 사랑</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;900&family=Noto+Sans+KR:wght@300;400&family=IM+Fell+English:ital@1&family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+      --ink:       #0b0e1a;
+      --paper:     #f4f3f8;
+      --star:      #e8c468;
+      --vega:      #7fa8d9;
+      --altair:    #d98c5f;
+      --mist:      #d8d6e2;
+      --deep:      #1a1f33;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 4rem 2rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 90% 70% at 50% 35%, #151930 0%, #05060c 100%);
+    }
+
+    /* scattered stars */
+    .stars {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 80% 20%, white, transparent),
+        radial-gradient(1px 1px at 60% 70%, white, transparent),
+        radial-gradient(2px 2px at 35% 80%, white, transparent),
+        radial-gradient(1px 1px at 90% 60%, white, transparent),
+        radial-gradient(1.5px 1.5px at 10% 65%, white, transparent),
+        radial-gradient(1px 1px at 50% 15%, white, transparent),
+        radial-gradient(1px 1px at 75% 85%, white, transparent);
+      opacity: 0.55;
+    }
+
+    /* the two stars + river of light */
+    .sky-svg {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(800px, 100%);
+      opacity: 0.9;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: var(--star);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 900;
+      color: #f4f3f8;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--star);
+    }
+
+    .hero-subtitle {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #a9a6c0;
+      margin-top: 0.5rem;
+    }
+
+    .hero-divider {
+      width: 2px; height: 60px;
+      background: linear-gradient(to bottom, var(--star), transparent);
+      margin: 2.5rem auto 0;
+    }
+
+    /* ─── POEM BLOCK ─── */
+    .poem-section {
+      max-width: 720px; margin: 0 auto;
+      padding: 5rem 2rem 3rem;
+      text-align: center;
+    }
+
+    .poem-chinese {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.3rem, 3.6vw, 1.9rem);
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.08em;
+      line-height: 2;
+      margin-bottom: 1.2rem;
+    }
+
+    .poem-korean {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: #4a4760;
+      letter-spacing: 0.04em;
+      line-height: 2.2;
+    }
+
+    .poem-source {
+      margin-top: 1.8rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      color: #999;
+    }
+
+    /* ─── BODY CONTENT ─── */
+    .content {
+      max-width: 680px; margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--altair);
+      border-top: 1px solid var(--altair);
+      padding-top: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    h2 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 2;
+      color: #34313f;
+      margin-bottom: 1.6rem;
+    }
+
+    /* ─── SCIENCE CARD ─── */
+    .science-card {
+      background: var(--deep);
+      color: var(--paper);
+      border-left: 4px solid var(--star);
+      padding: 2.5rem 2.5rem 2.5rem 2.2rem;
+      margin: 3rem 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .science-card .section-tag { color: var(--star); border-top-color: var(--star); }
+
+    .science-card h2 { color: var(--paper); }
+
+    .science-card p { color: #c6c4d8; }
+
+    .term {
+      display: inline-block;
+      background: rgba(232,196,104,0.15);
+      border-bottom: 1px solid var(--star);
+      color: var(--star);
+      padding: 0 2px;
+      font-style: italic;
+    }
+
+    /* ─── DISTANCE VISUAL ─── */
+    .distance-box {
+      margin: 2.5rem 0 3rem;
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--mist);
+      background: #faf9fc;
+      text-align: center;
+    }
+
+    .distance-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .star-tag {
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+    }
+    .star-tag.vega    { background: rgba(127,168,217,0.15); color: var(--vega); border: 1px solid var(--vega); }
+    .star-tag.altair  { background: rgba(217,140,95,0.15);  color: var(--altair); border: 1px solid var(--altair); }
+
+    .distance-line {
+      flex: 1;
+      min-width: 80px;
+      height: 1px;
+      background: repeating-linear-gradient(to right, var(--star) 0, var(--star) 4px, transparent 4px, transparent 9px);
+      position: relative;
+    }
+
+    .distance-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .distance-unit {
+      font-size: 0.78rem;
+      color: #8a8698;
+      letter-spacing: 0.08em;
+    }
+    .distance-foot {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: #8a8698;
+      margin-top: 0.6rem;
+    }
+
+    /* ─── PROCESS / COMPARISON ─── */
+    .process {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2.5rem 0 3rem;
+    }
+    .process-step {
+      padding: 1.6rem 1.4rem;
+      border: 1px solid var(--mist);
+      background: #faf9fc;
+    }
+    .process-step .label {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .process-step .desc {
+      font-size: 0.82rem;
+      color: #7a7686;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ─── CLOSING POEM ─── */
+    .closing {
+      border-top: 1px solid var(--mist);
+      margin-top: 4rem;
+      padding-top: 3rem;
+      text-align: center;
+    }
+
+    .closing-quote {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 2.2;
+      margin-bottom: 2rem;
+    }
+    .closing-quote span.hl {
+      color: var(--altair);
+      border-bottom: 1.5px solid var(--altair);
+    }
+
+    .closing-note {
+      font-size: 0.85rem;
+      color: #6b6780;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: #b0aec0;
+      letter-spacing: 0.1em;
+      border-top: 1px solid var(--mist);
+    }
+
+    @media (max-width: 600px) {
+      .process { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.3rem; }
+      .distance-row { gap: 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ───── HERO ───── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="stars"></div>
+
+  <!-- Vega / Altair / Milky Way SVG -->
+  <svg class="sky-svg" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Milky Way band -->
+    <path d="M0 180 Q200 120 400 160 Q600 200 800 140" stroke="url(#riverGrad)" stroke-width="50" stroke-linecap="round" opacity="0.18"/>
+    <defs>
+      <linearGradient id="riverGrad" x1="0" y1="0" x2="800" y2="0">
+        <stop offset="0" stop-color="#7fa8d9"/>
+        <stop offset="0.5" stop-color="#e8c468"/>
+        <stop offset="1" stop-color="#d98c5f"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Vega (left) -->
+    <circle cx="170" cy="110" r="6" fill="#7fa8d9"/>
+    <circle cx="170" cy="110" r="14" fill="#7fa8d9" opacity="0.25"/>
+    <circle cx="170" cy="110" r="22" fill="#7fa8d9" opacity="0.1"/>
+    <text x="170" y="150" text-anchor="middle" fill="#7fa8d9" font-family="Noto Serif KR" font-size="14" font-weight="600">織女 直女星</text>
+
+    <!-- Altair (right) -->
+    <circle cx="630" cy="210" r="6" fill="#d98c5f"/>
+    <circle cx="630" cy="210" r="14" fill="#d98c5f" opacity="0.25"/>
+    <circle cx="630" cy="210" r="22" fill="#d98c5f" opacity="0.1"/>
+    <text x="630" y="250" text-anchor="middle" fill="#d98c5f" font-family="Noto Serif KR" font-size="14" font-weight="600">牽牛 견우성</text>
+
+    <!-- dotted connecting line across the river -->
+    <line x1="176" y1="118" x2="624" y2="202" stroke="#e8c468" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.6"/>
+
+    <!-- scattered small stars -->
+    <circle cx="80" cy="60" r="1.5" fill="white" opacity="0.6"/>
+    <circle cx="280" cy="40" r="1" fill="white" opacity="0.5"/>
+    <circle cx="500" cy="70" r="1.5" fill="white" opacity="0.6"/>
+    <circle cx="720" cy="90" r="1" fill="white" opacity="0.4"/>
+    <circle cx="380" cy="260" r="1" fill="white" opacity="0.5"/>
+    <circle cx="100" cy="240" r="1.5" fill="white" opacity="0.5"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">진관 〈작교선〉 × 천문학·양자물리학</p>
+    <h1 class="hero-title">오작교<em>(烏鵲橋)</em></h1>
+    <p class="hero-subtitle">16광년 너머, 빛보다 빠른 마음에 관하여</p>
+    <div class="hero-divider"></div>
+  </div>
+</section>
+
+<!-- ───── POEM ───── -->
+<section class="poem-section">
+  <p class="poem-chinese">兩情若是久長時<br>又豈在朝朝暮暮</p>
+  <p class="poem-korean">
+    두 사람의 정이 만약 오래도록 영원하다면<br>
+    어찌 아침저녁으로 함께 있어야만 하리오
+  </p>
+  <p class="poem-source">— 진관(秦觀)〈작교선(鵲橋仙)〉중에서</p>
+</section>
+
+<!-- ───── BODY ───── -->
+<div class="content">
+
+  <!-- 01 문학 -->
+  <span class="section-tag">문학의 언어</span>
+  <h2>일 년에 단 하루, 칠월칠석의 약속</h2>
+  <p>
+    북송의 시인 진관이 쓴 〈작교선〉은 칠석(七夕) 전설을 노래한 작품입니다. 옥황상제의 노여움을 사 은하수 양쪽으로 갈라진 견우와 직녀는 일 년에 단 한 번, 까마귀와 까치가 놓은 오작교를 건너야만 만날 수 있었습니다.
+  </p>
+  <p>
+    얼핏 보면 비극처럼 들리는 이 설정에서, 진관은 전혀 다른 결론을 끌어냅니다. 매일 붙어 있는 사랑보다, 일 년을 기다려 단 하루를 만나는 사랑이 오히려 더 진실할 수 있다는 것입니다. 그는 만남의 빈도가 아니라 정(情)의 깊이로 사랑을 정의했습니다.
+  </p>
+
+  <!-- 02 과학 카드 -->
+  <div class="science-card">
+    <span class="section-tag">자연 과학의 언어</span>
+    <h2>16광년 — 직녀성과 견우성의 실제 거리</h2>
+    <p>
+      견우와 직녀는 신화 속 인물이지만, 그들의 이름을 딴 별은 실제로 밤하늘에 존재합니다. 직녀성은 거문고자리의 <span class="term">베가(Vega)</span>, 견우성은 독수리자리의 <span class="term">알타이르(Altair)</span>입니다. 두 별 사이의 실제 거리는 약 16<span class="term">광년(Light-year)</span>입니다.
+    </p>
+    <p>
+      빛은 우주에서 가장 빠른 존재로, 초속 약 3×10⁸m를 이동합니다. 그런 빛조차 직녀성에서 견우성까지 날아가는 데 16년이 걸립니다. 두 별을 잇는 오작교가 실제로 있다면, 그 다리의 길이는 인간이 상상하기 어려운 규모입니다.
+    </p>
+  </div>
+
+  <!-- 거리 시각화 -->
+  <div class="distance-box">
+    <div class="distance-row">
+      <span class="star-tag vega">織女星 Vega</span>
+      <span class="distance-line"></span>
+      <span class="star-tag altair">牽牛星 Altair</span>
+    </div>
+    <div class="distance-num">16</div>
+    <div class="distance-unit">LIGHT-YEARS · 광년</div>
+    <p class="distance-foot">c ≈ 3×10⁸ m/s 로 달려도 16년이 걸리는 거리</p>
+  </div>
+
+  <!-- 03 양자 얽힘 -->
+  <span class="section-tag">시와 과학의 교차점</span>
+  <h2>거리를 무력화하는 또 하나의 물리학, 양자 얽힘</h2>
+  <p>
+    현대 물리학에는 거리라는 개념 자체를 무색하게 만드는 현상이 있습니다. 바로 <span class="term" style="background:none;border:none;color:var(--ink);font-style:normal;font-weight:600;">양자 얽힘(Quantum Entanglement)</span>입니다. 한 쌍의 입자가 얽힘 상태에 놓이면, 둘 사이의 거리가 16광년이든 그 이상이든 한쪽의 상태가 결정되는 순간 다른 쪽의 상태도 동시에 정해집니다.
+  </p>
+  <p>
+    아인슈타인이 "유령 같은 원격 작용"이라 부르며 의심했던 이 현상은, 이후 수많은 실험으로 사실임이 입증되었습니다. 공간이 갈라놓아도 한번 연결된 입자들은 서로의 상태에 즉각 반응합니다. 빛의 속도로도 16년이 걸리는 거리를, 정보의 전달 없이도 묶어 버리는 셈입니다.
+  </p>
+
+  <div class="process">
+    <div class="process-step">
+      <div class="label">진관의 사랑</div>
+      <p class="desc">아침저녁으로 붙어 있지 않아도 정(情)이 깊으면 변하지 않는다. 만남의 빈도가 아니라 마음의 지속이 본질이다.</p>
+    </div>
+    <div class="process-step">
+      <div class="label">양자 얽힘</div>
+      <p class="desc">물리적 거리가 아무리 멀어도 얽힌 두 입자는 서로의 상태에 즉각 반응한다. 공간이 연결을 끊지 못한다.</p>
+    </div>
+  </div>
+
+  <p>
+    진관이 천 년 전에 노래한 것은 어쩌면 시적 비유 이상이었는지도 모릅니다. 16광년 떨어진 두 별의 이름을 빌려, 그는 거리로는 측정할 수 없는 사랑의 물리학을 이미 직관하고 있었습니다.
+  </p>
+
+</div>
+
+<!-- ───── CLOSING ───── -->
+<section class="content">
+  <div class="closing">
+    <p class="closing-quote">
+      "공간은 갈라놓아도,<br>
+      <span class="hl">얽힌 마음은</span><br>
+      빛보다 먼저<br>
+      서로에게 닿는다."
+    </p>
+    <p class="closing-note">
+      견우와 직녀는 일 년에 단 하루를 만납니다.<br>
+      그래도 그들의 정은 16광년의 거리를 이깁니다.
+    </p>
+  </div>
+</section>
+
+<footer>
+  秦觀〈鵲橋仙〉北宋 &nbsp;·&nbsp; Vega·Altair 16ly &nbsp;·&nbsp; Quantum Entanglement
+</footer>
+
+</body>
+</html>
